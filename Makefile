@@ -20,6 +20,9 @@ LIBFT = $(LIBFT_DIR)/libft.a
 # Headers
 HEADERS_DIR = include
 
+# Sources
+SRC_DIR = src
+
 # Obj
 OBJ_DIR = obj
 
