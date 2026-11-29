@@ -35,6 +35,15 @@ CFLAGS =
 DFLAGS = -g3
 MAKE_FLAGS = --silent --no-print-directory
 
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S), Darwin)
+	MLX_DIR = mlx_mac
+	MLX_FLAGS = -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit -lm
+else
+	MLX_DIR = mlx_linux
+	MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+endif
+
 # Colors
 GREEN	= \033[38;5;84m
 YELLOW	= \033[38;5;227m
