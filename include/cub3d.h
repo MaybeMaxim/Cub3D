@@ -1,0 +1,86 @@
+#ifndef CUB3D_H
+# define CUB3D_H
+
+# include <stdint.h>
+# include <stdbool.h>
+# include <stdlib.h>
+# include "libft.h"
+
+# define WIN_WIDTH 1280
+# define WIN_HEIGHT 720
+
+/* Texture enum */
+typedef enum	e_tex_id
+{
+    TEX_NO = 0,
+    TEX_SO = 1,
+    TEX_WE = 2,
+    TEX_EA = 3
+}				t_tex_id;
+
+typedef enum	e_key_id
+{
+	KEY_W = 0,
+	KEY_A = 1,
+	KEY_S = 2,
+	KEY_D = 3,
+	KEY_LEFT = 4,
+	KEY_RIGHT = 5
+}				t_key_id;
+
+typedef struct	s_scene
+{
+    char		**grid;         /* height x width, uses - ' ', '1', '0' */
+    int			width;
+    int			height;
+    char		*tex_path[4];   /* indexed by t_tex_id */
+    uint32_t	floor_rgb;      /* 0x00RRGGBB */
+    uint32_t	ceil_rgb;       /* 0x00RRGGBB */
+    int			spawn_x;        /* grid column */
+    int			spawn_y;        /* grid row */
+    char		spawn_dir;      /* 'N', 'S', 'E', 'W' */
+}				t_scene;
+
+typedef struct	s_img
+{
+    void		*ptr;
+    char		*addr;
+    int			bpp;			/* bits per pixel */
+    int			line_len;
+    int			endian;			/* 0 = little, 1 = big */
+    int			width;
+    int			height;
+}				t_img;
+
+typedef struct	s_player
+{
+    double		x;
+    double		y;
+    double		dir_x;			/* normalized direction vector */
+    double		dir_y;
+    double		plane_x;        /* |plane| = 0.66 (~66 deg FOV) */
+    double		plane_y;
+    bool		keys[6];        /* W, A, S, D, LEFT, RIGHT */
+}				t_player;
+
+typedef struct	s_game
+{
+    void		*mlx;
+    void		*win;
+    t_img		frame;
+    t_img		tex[4];
+    t_scene		scene;
+    t_player	player;
+    double		last_time;
+}   t_game;
+
+bool	parse_map(const char *filename, t_scene *scene);
+void	free_scene(t_scene *scene);
+
+bool	init_game(t_game *game);
+void	run_game_loop(t_game *game);
+int		destroy_game(t_game *game);
+
+int		print_error(const char *msg);
+
+#endif
