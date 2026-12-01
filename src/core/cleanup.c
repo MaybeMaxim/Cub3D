@@ -6,18 +6,39 @@
 /*   By: mamelnyk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:01:26 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/11/29 22:54:43 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:18:16 by maxim            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/* Imlement freeing of scene resources here */
 void	free_scene(t_scene *scene)
 {
-	// Imlement freeing of scene resources here
+	(void)scene;
 }
 
-int		destroy_game(t_game *game)
+#ifdef __linux__
+
+void	destroy_mlx(void *mlx)
+{
+	if (mlx)
+	{
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+	}
+}
+
+#else
+
+void	destroy_mlx(void *mlx)
+{
+	(void)mlx;
+}
+
+#endif
+
+int	destroy_game(t_game *game)
 {
 	int	i;
 
@@ -32,13 +53,7 @@ int		destroy_game(t_game *game)
 	}
 	if (game->win)
 		mlx_destroy_window(game->mlx, game->win);
-	#ifdef __linux__
-	if (game->mlx)
-	{
-		mlx_destroy_display(game->mlx);
-		free(game->mlx);
-	}
-	#endif
+	destroy_mlx(game->mlx);
 	free_scene(&game->scene);
 	return (1);
 }
