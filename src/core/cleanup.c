@@ -6,7 +6,7 @@
 /*   By: mamelnyk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:01:26 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/12/01 19:18:16 by maxim            ###   ########.fr       */
+/*   Updated: 2026/12/01 21:57:29 by maxim            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ void	destroy_mlx(void *mlx)
 {
 	if (mlx)
 	{
-		mlx_destroy_display(game->mlx);
-		free(game->mlx);
+		mlx_destroy_display(mlx);
+		free(mlx);
 	}
 }
 
