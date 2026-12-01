@@ -1,4 +1,7 @@
-.o
+*.o
+*.a
 cub3D
 compile_commands.json
 generate-compile-commands.sh
+.DS_Store
+/obj
