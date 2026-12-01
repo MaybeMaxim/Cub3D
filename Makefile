@@ -33,18 +33,20 @@ OBJ = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 # Flags
 CC = cc
-# CFLAGS = -Wall -Wextra -Werror
-CFLAGS = 
+CFLAGS = -Wall -Wextra -Werror
 DFLAGS = -g3
 MAKE_FLAGS = --silent --no-print-directory
 
+# Minilibx
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S), Darwin)
-	MLX_DIR = mlx_mac
+	MLX_DIR   = mlx_mac
+	MLX       = $(MLX_DIR)/libmlx.a
 	MLX_FLAGS = -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit -lm
 else
-	MLX_DIR = mlx_linux
-	MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+	MLX_DIR   = mlx_linux
+	MLX       = $(MLX_DIR)/libmlx.a
+	MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lz
 endif
 
 # Colors
@@ -61,11 +63,17 @@ UP		= "\033[A""\033[K"
 all:		$(NAME)
 			echo "$(GREEN) ✨ $(NAME) is up to date!$(RESET)"
 
-$(NAME):	$(LIBFT) $(OBJ_DIR) $(OBJ)
+$(NAME):	$(LIBFT) $(OBJ_DIR) $(OBJ) $(MLX)
 			echo "$(YELLOW) 🔧 Compiling ... $(NAME)$(RESET)"
-			$(CC) $(CFLAGS) $(OBJ) $(LIBFT) -I$(LIBFT_DIR) -I$(HEADERS_DIR) -o $(NAME)
+			$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(MLX_FLAGS) -I$(MLX_DIR) -I$(LIBFT_DIR) -I$(HEADERS_DIR) -o $(NAME)
 			printf $(UP)
 			echo "$(GREEN) ✅ Built $(NAME)$(RESET)"
+
+$(MLX):
+			echo "$(YELLOW) 🔧 Checking ... $(MLX_DIR)$(RESET)"
+			make $(MAKE_FLAGS) -C $(MLX_DIR) 2>/dev/null
+			printf $(UP)
+			echo "$(GREEN) ✅ $(MLX_DIR) is up to date$(RESET)"
 
 $(LIBFT):	FORCE
 			echo "$(YELLOW) 🔧 Checking ... $(LIBFT_DIR)$(RESET)"
@@ -79,7 +87,7 @@ $(OBJ_DIR):
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
 			mkdir -p $(dir $@)
 			echo "$(YELLOW) 🔧 Compiling ... $<$(RESET)"
-			$(CC) $(CFLAGS) $(DFLAGS) -I$(LIBFT_DIR) -I$(HEADERS_DIR) -c $< -o $@
+			$(CC) $(CFLAGS) $(DFLAGS) -I$(MLX_DIR) -I$(LIBFT_DIR) -I$(HEADERS_DIR) -c $< -o $@
 			printf $(UP)
 
 clean:
@@ -96,15 +104,11 @@ fclean:
 			printf $(UP)
 			echo "$(GREEN) 🧽 Deep cleaning is complete$(RESET)"
 
-dbug:
-			$(CC) $(CFLAGS) $(DFLAGS) $(OBJ) $(LIBFT) -o $(NAME)
-			gdb $(NAME)
-
 re:
 			echo "$(BLUE) 🔄 Rebuilding everything ...$(RESET)"
 			make $(MAKE_FLAGS) fclean
 			printf $(UP)
 			make $(MAKE_FLAGS) all
 
-.PHONY: all clean fclean re dbug allclean FORCE
+.PHONY: all clean fclean re allclean FORCE
 
