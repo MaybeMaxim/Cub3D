@@ -6,7 +6,7 @@
 /*   By: mamelnyk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:59:12 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/11/29 21:10:07 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:48:21 by maxim            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,15 @@
 
 void	tmp_map_init(t_scene *scene)
 {
-	scene->grid = (char *[]){
+	static char	*tmp_grid[] = {
 		"11111",
 		"10001",
 		"10001",
 		"10001",
 		"11111"
 	};
+
+	scene->grid = tmp_grid;
 	scene->width = 5;
 	scene->height = 5;
 	scene->tex_path[TEX_NO] = "assets/north.xpm";
@@ -34,9 +36,10 @@ void	tmp_map_init(t_scene *scene)
 	scene->spawn_dir = 'N';
 }
 
-bool parse_map(const char *filename, t_scene *scene)
+/* Implement map parsing logic here */
+bool	parse_map(const char *filename, t_scene *scene)
 {
+	(void)filename;
 	tmp_map_init(scene);
-	// Implement map parsing logic here
 	return (true);
 }
