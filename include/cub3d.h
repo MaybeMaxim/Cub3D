@@ -6,7 +6,7 @@
 /*   By: maxim <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:09:56 by maxim             #+#    #+#             */
-/*   Updated: 2026/12/01 18:46:29 by maxim            ###   ########.fr       */
+/*   Updated: 2026/12/03 00:12:34 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,13 +89,21 @@ typedef struct s_game
 	double		last_time;
 }				t_game;
 
+// parser/parse_map.c
 bool	parse_map(const char *filename, t_scene *scene);
-void	free_scene(t_scene *scene);
 
+// core/init.c
 bool	init_game(t_game *game);
-void	run_game_loop(t_game *game);
-int		destroy_game(t_game *game);
 
+// core/loop.c
+void	run_game_loop(t_game *game);
+
+// core/cleanup.c
+void	free_scene(t_scene *scene);
+int		destroy_game(t_game *game);
+int		close_game(t_game *game);
+
+// core/error_handling.c
 int		print_error(const char *msg);
 
 #endif

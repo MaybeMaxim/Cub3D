@@ -6,7 +6,7 @@
 /*   By: mamelnyk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:01:26 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/12/01 21:57:29 by maxim            ###   ########.fr       */
+/*   Updated: 2026/12/03 00:10:51 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	free_scene(t_scene *scene)
 
 #ifdef __linux__
 
-void	destroy_mlx(void *mlx)
+static void	destroy_mlx(void *mlx)
 {
 	if (mlx)
 	{
@@ -31,7 +31,7 @@ void	destroy_mlx(void *mlx)
 
 #else
 
-void	destroy_mlx(void *mlx)
+static void	destroy_mlx(void *mlx)
 {
 	(void)mlx;
 }
@@ -42,6 +42,9 @@ int	destroy_game(t_game *game)
 {
 	int	i;
 
+	free_scene(&game->scene);
+	if (!game->mlx)
+		return (1);
 	if (game->frame.ptr)
 		mlx_destroy_image(game->mlx, game->frame.ptr);
 	i = 0;
@@ -54,6 +57,12 @@ int	destroy_game(t_game *game)
 	if (game->win)
 		mlx_destroy_window(game->mlx, game->win);
 	destroy_mlx(game->mlx);
-	free_scene(&game->scene);
 	return (1);
+}
+
+int	close_game(t_game *game)
+{
+	destroy_game(game);
+	exit(0);
+	return (0);
 }
