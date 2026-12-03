@@ -6,7 +6,7 @@
 /*   By: mamelnyk <mamelnyk@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 00:16:49 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/12/03 07:01:23 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:39:33 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ int	render_frame(t_game *game)
 	double	delta_time;
 
 	delta_time = get_delta_time(game);
-	(void)delta_time;
+	update_player(game, delta_time);
 	render_background(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->frame.ptr, 0, 0);
 	return (0);

@@ -8,7 +8,8 @@ SRC = src/core/main.c \
 		src/core/error_handling.c \
 		src/parser/parse_map.c \
 		src/render/frame.c \
-		src/input/keys.c
+		src/input/keys.c \
+		src/input/move.c
 
 # Headers
 HEADERS = $(HEADERS_DIR)/cub3d.h \

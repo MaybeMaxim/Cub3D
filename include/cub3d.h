@@ -6,7 +6,7 @@
 /*   By: maxim <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:09:56 by maxim             #+#    #+#             */
-/*   Updated: 2026/12/03 06:52:12 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:40:06 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdint.h>
 # include <stdbool.h>
 # include <stdlib.h>
+# include <math.h>
 # include <sys/time.h>
 # include "mlx.h"
 # include "libft.h"
@@ -24,9 +25,14 @@
 # define WIN_HEIGHT 720
 
 # define FOV_PLANE 0.66
+# define ROTATION_SPEED 2.2
 # define KEY_COUNT 7
 # define TEX_COUNT 4
 # define MAX_DELTA_TIME 0.05
+
+# ifndef M_PI
+#  define M_PI 3.14159265358979323846
+# endif
 
 /* Key codes */
 # ifdef __linux__
@@ -141,5 +147,8 @@ int		render_frame(t_game *game);
 // input/keys.c
 int		handle_key_press(int keycode, t_game *game);
 int		handle_key_release(int keycode, t_game *game);
+
+// input/move.c
+void	update_player(t_game *game, double dt);
 
 #endif
