@@ -6,7 +6,7 @@
 /*   By: maxim <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:09:56 by maxim             #+#    #+#             */
-/*   Updated: 2026/12/03 01:17:15 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/03 02:26:59 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ typedef struct s_scene
 	int			height;
 	char		*tex_path[4];	/* indexed by t_tex_id */
 	uint32_t	floor_rgb;		/* 0x00RRGGBB */
-	uint32_t	ceil_rgb;		/* 0x00RRGGBB */
+	uint32_t	ceiling_rgb;		/* 0x00RRGGBB */
 	int			spawn_x;		/* grid column */
 	int			spawn_y;		/* grid row */
 	char		spawn_dir;		/* 'N', 'S', 'E', 'W' */
@@ -108,5 +108,6 @@ int		print_error(const char *msg);
 
 // render/frame.c
 void	put_pixel(t_img *frame, int x, int y, uint32_t color);
+int		render_frame(t_game *game);
 
 #endif
