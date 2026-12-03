@@ -6,7 +6,7 @@
 /*   By: maxim <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:09:56 by maxim             #+#    #+#             */
-/*   Updated: 2026/12/03 00:12:34 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:17:15 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,5 +105,8 @@ int		close_game(t_game *game);
 
 // core/error_handling.c
 int		print_error(const char *msg);
+
+// render/frame.c
+void	put_pixel(t_img *frame, int x, int y, uint32_t color);
 
 #endif

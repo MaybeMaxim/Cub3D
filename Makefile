@@ -2,11 +2,12 @@ NAME = cub3D
 
 # Src files
 SRC = src/core/main.c \
-	  src/core/init.c \
-	  src/core/loop.c \
-	  src/core/cleanup.c \
-	  src/core/error_handling.c \
-      src/parser/parse_map.c \
+		src/core/init.c \
+		src/core/loop.c \
+		src/core/cleanup.c \
+		src/core/error_handling.c \
+		src/parser/parse_map.c \
+		src/render/frame.c
 
 # Headers
 HEADERS = $(HEADERS_DIR)/cub3d.h \
