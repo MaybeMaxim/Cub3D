@@ -6,7 +6,7 @@
 /*   By: mamelnyk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:01:26 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/12/03 00:10:51 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/03 06:12:00 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	destroy_game(t_game *game)
 	if (game->frame.ptr)
 		mlx_destroy_image(game->mlx, game->frame.ptr);
 	i = 0;
-	while (i < 4)
+	while (i < TEX_COUNT)
 	{
 		if (game->tex[i].ptr)
 			mlx_destroy_image(game->mlx, game->tex[i].ptr);
