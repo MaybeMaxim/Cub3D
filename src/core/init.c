@@ -6,7 +6,7 @@
 /*   By: mamelnyk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:12:55 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/12/01 18:09:09 by maxim            ###   ########.fr       */
+/*   Updated: 2026/12/03 06:58:05 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,8 @@ static void	init_player(t_game *game)
 
 bool	init_game(t_game *game)
 {
+	struct timeval	tv;
+
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (print_error("Failed to initialize MLX"), false);
@@ -102,6 +104,7 @@ bool	init_game(t_game *game)
 	if (!init_frame(game))
 		return (print_error("Failed to create frame buffer"), false);
 	init_player(game);
-	game->last_time = 0;
+	gettimeofday(&tv, NULL);
+	game->last_time = (double)tv.tv_sec + (double)tv.tv_usec * 1e-6;
 	return (true);
 }

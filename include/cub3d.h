@@ -6,7 +6,7 @@
 /*   By: maxim <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:09:56 by maxim             #+#    #+#             */
-/*   Updated: 2026/12/03 06:09:24 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/03 06:52:12 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdint.h>
 # include <stdbool.h>
 # include <stdlib.h>
+# include <sys/time.h>
 # include "mlx.h"
 # include "libft.h"
 
@@ -25,6 +26,7 @@
 # define FOV_PLANE 0.66
 # define KEY_COUNT 7
 # define TEX_COUNT 4
+# define MAX_DELTA_TIME 0.05
 
 /* Key codes */
 # ifdef __linux__

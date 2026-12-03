@@ -6,7 +6,7 @@
 /*   By: mamelnyk <mamelnyk@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 00:16:49 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/12/03 04:01:23 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/03 07:01:23 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,29 @@ static void	render_background(t_game *game)
 	}
 }
 
+static double	get_delta_time(t_game *game)
+{
+	struct timeval	tv;
+	double			current_time;
+	double			delta_time;
+
+	gettimeofday(&tv, NULL);
+	current_time = (double)tv.tv_sec + (double)tv.tv_usec * 1e-6;
+	delta_time = current_time - game->last_time;
+	game->last_time = current_time;
+	if (delta_time < 0)
+		delta_time = 0;
+	if (delta_time > MAX_DELTA_TIME)
+		delta_time = MAX_DELTA_TIME;
+	return (delta_time);
+}
+
 int	render_frame(t_game *game)
 {
+	double	delta_time;
+
+	delta_time = get_delta_time(game);
+	(void)delta_time;
 	render_background(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->frame.ptr, 0, 0);
 	return (0);
