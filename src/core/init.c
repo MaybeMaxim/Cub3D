@@ -6,7 +6,7 @@
 /*   By: mamelnyk <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:12:55 by mamelnyk          #+#    #+#             */
-/*   Updated: 2026/12/03 06:58:05 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:49:30 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,8 +81,8 @@ static void	init_direction(t_player *player, char spawn_dir)
 
 static void	init_player(t_game *game)
 {
-	game->player.x = game->scene.spawn_x + 0.5;
-	game->player.y = game->scene.spawn_y + 0.5;
+	game->player.pos_x = game->scene.spawn_x + 0.5;
+	game->player.pos_y = game->scene.spawn_y + 0.5;
 	init_direction(&game->player, game->scene.spawn_dir);
 	ft_bzero(game->player.keys, sizeof(game->player.keys));
 	game->player.plane_x = -game->player.dir_y * FOV_PLANE;

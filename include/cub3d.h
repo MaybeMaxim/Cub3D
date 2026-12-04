@@ -6,7 +6,7 @@
 /*   By: maxim <marvin@42.fr>                       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 18:09:56 by maxim             #+#    #+#             */
-/*   Updated: 2026/12/03 10:40:06 by mamelnyk         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:59:37 by mamelnyk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@
 
 # define FOV_PLANE 0.66
 # define ROTATION_SPEED 2.2
+# define MOVE_SPEED 3.0
+# define MIN_WALL_DIST 0.1
 # define KEY_COUNT 7
 # define TEX_COUNT 4
 # define MAX_DELTA_TIME 0.05
@@ -103,8 +105,8 @@ typedef struct s_img
 
 typedef struct s_player
 {
-	double		x;
-	double		y;
+	double		pos_x;
+	double		pos_y;
 	double		dir_x;				/* normalized direction vector */
 	double		dir_y;
 	double		plane_x;			/* |plane| = 0.66 (~66 deg FOV) */
@@ -150,5 +152,8 @@ int		handle_key_release(int keycode, t_game *game);
 
 // input/move.c
 void	update_player(t_game *game, double dt);
+
+// input/rotate.c
+void	rotate_player(t_player *player, double dt);
 
 #endif
